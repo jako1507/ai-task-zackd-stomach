@@ -1,0 +1,47 @@
+name: Run Autonomous Agent
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Reassemble chunked input files
+        run: |
+          mkdir -p input
+          cat 'input/chunks/zack-d-films-style.zip.part'* > 'input/zack-d-films-style.zip'
+          rm -rf input/chunks
+          ls -lh input/
+
+      - name: Install base agent dependencies
+        run: |
+          python3 -m pip install --upgrade --break-system-packages requests duckduckgo-search
+
+      - name: Run autonomous runner_agent.py
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python3 runner_agent.py
+
+      - name: Verify and upload final deliverable
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test -d output && [ -n "$(find output -maxdepth 1 -type f -size +0c)" ] || { echo "Xatolik: output/ papkasi bo'sh!"; exit 1; }
+          ls -lh output/
+          mapfile -t DELIVERABLES < <(find output -maxdepth 1 -type f -size +0c | sort)
+          gh release delete output --yes --cleanup-tag 2>/dev/null || true
+          gh release create output "${DELIVERABLES[@]}" --title "Tayyor natija" --notes "Avtomatik agent (runner_agent.py) tomonidan yaratilgan va tekshirilgan yakuniy natija"
