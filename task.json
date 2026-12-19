@@ -1,0 +1,20 @@
+{
+  "task_name": "ai-task-zackd-stomach",
+  "summary_uz": "Zack D. Films uslubida 20-30 soniyalik 9:16 3D izohli videoni (qoliq: shakim nima uchun shirinadi) yaratish va MP4 sifatida topshirish.",
+  "user_goal": "Using the attached input/zack-d-films-style.zip, create one complete Zack D Films style 3D explainer Short in 9:16 aspect ratio, 1080x1920, 30 fps, H.264/AAC, about 20-30 seconds long (~75-110 words narration). Choose an original everyday-science body/health idea filmable with the bundled kit (men, hands, stomach cutaway, anatomy, simple shapes), for example why the stomach growls. Generate the voiceover automatically using edge-tts free computer voice (en-US-AndrewNeural) because no user audio was provided. Write story.json with exact narration lines and camera moves per references/camera.md (one sentence per line, 5-14 words, hook first, no greeting, dark-funny payoff, loopable last line). Build film.js from bundled models only (anatomy.js: makeStomachCutaway, makeVessel, makeFlow; props.js; cast.js loadMan with custom shirt/hair). Register film.contact for any hand-object grip. Ensure something visible changes during every line. Run the full pipeline: unzip, install Node.js 20+, npm, ffmpeg, python3, python3-venv, Chrome/Chromium; npm install; npm run setup; npm run voice; npm run stills; inspect all stills and fix until right; npm run sheet; inspect out/sheet.jpg; npm run pencheck (must print PENCHECK PASS); npm run bench; npm run cloud (render final, monitor until done); npm run check (ALL GATES PASS). Copy the rendered file to output/final.mp4. Verify with ffprobe: 1080x1920, 30 fps, 9:16, audio present, loudness ~-14 LUFS, no flash frames. Use all 4 CPU cores in parallel where possible, keep intermediates in work/, deliver ONE clean verified file output/final.mp4.",
+  "agreed_plan": "Step 1: unzip input/zack-d-films-style.zip into work/zack-kit/ and copy kit/ to work/project/. Step 2: install Node.js 20+, npm, ffmpeg, python3, python3-venv, and Chrome/Chromium via apt or puppeteer browsers. Step 3: cd work/project, run PUPPETEER_SKIP_DOWNLOAD=1 npm install or npx puppeteer browsers install chrome. Step 4: auto-select an original idea (e.g. Why Your Stomach Growls), write story.json with exact narration lines, set voice en-US-AndrewNeural. Step 5: choose character look Man A, shirt #b8322a, hair #d8b46a, and loadMan in film.js. Step 6: build film.js from bundled models only: table, man, stomach cutaway at station, vessel with flowing cells; register film.contact for grips; ensure visible change every line. Step 7: npm run voice to generate timeline.json and mix.wav at -14 LUFS. Step 8: npm run stills --stills=auto --n=8 --s=0.5; inspect every still, fix film.js/story.json until all shots are right. Step 9: npm run sheet --sheet=12 --n=4; inspect out/sheet.jpg. Step 10: npm run pencheck (must print PENCHECK PASS). Step 11: npm run bench and report estimate. Step 12: npm run cloud --quality=cloud --upscale --jobs=2 --out=out/final.mp4, run in background and monitor until finished. Step 13: npm run check (ALL GATES PASS). Step 14: copy out/final.mp4 to output/final.mp4 and run ffprobe to verify 1080x1920, 30fps, audio, duration. Step 15: finish() with output/final.mp4 as the sole deliverable.",
+  "ai_provider": "openai",
+  "ai_base_url": "https://openrouter.ai/api/v1",
+  "model_name": "nvidia/nemotron-3.5-super-vl:free",
+  "max_iterations": 10,
+  "expected_inputs": [
+    "zack-d-films-style.zip"
+  ],
+  "chunked_files": [
+    {
+      "name": "zack-d-films-style.zip",
+      "chunkPrefix": "input/chunks/zack-d-films-style.zip.part",
+      "totalChunks": 7
+    }
+  ]
+}
